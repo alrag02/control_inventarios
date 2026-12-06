@@ -9,17 +9,16 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 |
 | Here is where you can register API routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| is assigned the "api" middleware group. Enjoy building your API!
+| routes are loaded by the Application bootstrap. Enjoy building your API!
 |
 */
 
-Route::middleware('auth:api')->get('/user', function (Request $request) {
+Route::get('/user', function (Request $request) {
     return $request->user();
-});
+})->middleware('auth:sanctum');
 
-//Route::apiResource('area','Inmobiliario\areaController');
+//Route::apiResource('area', App\Http\Controllers\Inmobiliario\areaController::class);
 
-//Route::apiResource('articulo','Inmobiliario\articuloController');
+//Route::apiResource('articulo', App\Http\Controllers\Inmobiliario\articuloController::class);
 
-//Route::apiResource('departamento','Inmobiliario\departamentoController');
+//Route::apiResource('departamento', App\Http\Controllers\Inmobiliario\departamentoController::class);

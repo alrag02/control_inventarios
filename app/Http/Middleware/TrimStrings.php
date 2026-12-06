@@ -9,10 +9,11 @@ class TrimStrings extends Middleware
     /**
      * The names of the attributes that should not be trimmed.
      *
-     * @var array
+     * @param  ?string  $key
+     * @return bool
      */
-    protected $except = [
-        'password',
-        'password_confirmation',
-    ];
+    protected function shouldTrim(?string $key): bool
+    {
+        return ! in_array($key, ['password', 'password_confirmation']);
+    }
 }
